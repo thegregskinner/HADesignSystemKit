@@ -14,6 +14,7 @@ public struct WidgetTileModel: Identifiable, Hashable {
         title: String,
         subtitle: String? = nil,
         area: String? = nil,
+        tickingDate: Date? = nil,
         icon: MaterialDesignIcons,
         showIconBackground: Bool = true,
         textColor: Color = Color(uiColor: .label),
@@ -26,6 +27,7 @@ public struct WidgetTileModel: Identifiable, Hashable {
         self.title = title
         self.subtitle = subtitle
         self.area = area
+        self.tickingDate = tickingDate
         self.icon = icon
         self.showIconBackground = showIconBackground
         self.textColor = textColor
@@ -43,6 +45,9 @@ public struct WidgetTileModel: Identifiable, Hashable {
     /// Drawn as its own line above ``title``, the way Apple's Home tiles stack room, name and
     /// state, so none of the three has to share a line with the others and truncate the rest away.
     public var area: String?
+    /// Drawn as a running timer in place of the state: the title of a sensor tile, the subtitle of a
+    /// button tile.
+    public var tickingDate: Date?
     public var icon: MaterialDesignIcons
     /// When item has no tap icon, icon background is hidden
     public var showIconBackground: Bool

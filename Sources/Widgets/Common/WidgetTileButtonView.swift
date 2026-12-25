@@ -76,11 +76,19 @@ public struct WidgetTileButtonView: View {
             .lineLimit(showsArea && model.subtitle != nil ? 1 : 2)
     }
 
+    private func subtitleText(_ subtitle: String) -> Text {
+        if let tickingDate = model.tickingDate {
+            return Text(tickingDate, style: .timer).monospacedDigit()
+        }
+        return Text(verbatim: subtitle)
+    }
+
     @ViewBuilder
     private var subtext: some View {
         if let subtitle = model.subtitle {
-            Text(verbatim: subtitle)
+            subtitleText(subtitle)
                 .font(sizeStyle.subtextFont)
+                .multilineTextAlignment(.leading)
                 .foregroundStyle(Color(uiColor: .secondaryLabel))
                 .lineLimit(1)
                 .minimumScaleFactor(Self.secondaryMinimumScale)

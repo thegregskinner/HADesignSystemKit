@@ -44,13 +44,24 @@ public struct WidgetTileSensorView: View {
         }
     }
 
+    /// How far a running timer may shrink before it starts truncating.
+    private static let timerMinimumScale: CGFloat = 0.8
+
+    private var titleText: Text {
+        if let tickingDate = model.tickingDate {
+            return Text(tickingDate, style: .timer).monospacedDigit()
+        }
+        return Text(verbatim: model.title)
+    }
+
     private var text: some View {
-        Text(verbatim: model.title)
+        titleText
             .font(sizeStyle.textFont)
             .fontWeight(.semibold)
             .multilineTextAlignment(.leading)
             .foregroundStyle(model.useCustomColors ? model.textColor : Color(uiColor: .label))
             .lineLimit(1)
+            .minimumScaleFactor(model.tickingDate == nil ? 1 : Self.timerMinimumScale)
     }
 
     @ViewBuilder
